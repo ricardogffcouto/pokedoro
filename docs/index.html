@@ -45,20 +45,24 @@
               <img class="top-bar__pokemon" id="start-starting-pokemon" src="assets/img/starting/Pika.png" alt="Starting Pokémon" />
             </div>
           </div>
-          <div class="screen-content">
-            <p class="title" id="welcome-message">Hello Trainer!</p>
-            <p class="subtitle">You have completed</p>
-            <p class="stat" id="pokemon-count">0/0 (0%)</p>
-            <p class="subtitle">of your Pokedoro quest!</p>
-            <p class="stat" id="player-level">Level: 1</p>
-            <div class="button-row">
-              <button class="image-button" id="start-work-button">
-                <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Start Pomodoro" />
-              </button>
-              <button class="image-button" id="start-break-button">
-                <img src="assets/img/pomodoro/PokePausa.png" alt="Start Break" />
-              </button>
-              <button class="image-button" id="open-pokedex-from-start">
+          <div class="screen-content start-content">
+            <div class="start-info">
+              <p class="title" id="welcome-message">Hello Trainer!</p>
+              <p class="subtitle">You have completed</p>
+              <p class="stat" id="pokemon-count">0/0 (0%)</p>
+              <p class="subtitle">of your Pokedoro quest!</p>
+              <p class="stat" id="player-level">Level: 1</p>
+            </div>
+            <div class="start-actions">
+              <div class="start-actions__primary">
+                <button class="image-button" id="start-work-button">
+                  <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Start Pomodoro" />
+                </button>
+                <button class="image-button" id="start-break-button">
+                  <img src="assets/img/pomodoro/PokePausa.png" alt="Start Break" />
+                </button>
+              </div>
+              <button class="image-button start-actions__pokedex" id="open-pokedex-from-start">
                 <img src="assets/img/starting/Mini_pokedex.png" alt="Open Pokédex" />
               </button>
             </div>
@@ -129,19 +133,23 @@
       <div class="screen" data-screen="pokedex">
         <div class="screen-inner">
           <div class="pokedex-grid" id="pokedex-grid">
-            <button class="image-button nav-button" id="pokedex-prev">
-              <img src="assets/img/pokedex/Seta_esq.png" alt="Previous" />
-            </button>
-            <button class="image-button nav-button" id="pokedex-next">
-              <img src="assets/img/pokedex/Seta_dir.png" alt="Next" />
-            </button>
-            <button class="image-button nav-button" id="pokedex-to-start">
-              <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Back" />
-            </button>
-            <button class="image-button nav-button" id="pokedex-switch">
-              <img src="assets/img/starting/Mini_pokedex_verde.png" alt="Switch View" id="pokedex-switch-image" />
-            </button>
-            <div class="dex-entries" id="dex-entries"></div>
+            <div class="pokedex-content">
+              <div class="dex-entries" id="dex-entries"></div>
+            </div>
+            <div class="pokedex-controls" id="pokedex-controls">
+              <button class="image-button nav-button" id="pokedex-prev">
+                <img src="assets/img/pokedex/Seta_esq.png" alt="Previous" />
+              </button>
+              <button class="image-button nav-button" id="pokedex-next">
+                <img src="assets/img/pokedex/Seta_dir.png" alt="Next" />
+              </button>
+              <button class="image-button nav-button" id="pokedex-to-start">
+                <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Back" />
+              </button>
+              <button class="image-button nav-button" id="pokedex-switch">
+                <img src="assets/img/starting/Mini_pokedex_verde.png" alt="Switch View" id="pokedex-switch-image" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

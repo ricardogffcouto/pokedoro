@@ -115,6 +115,41 @@ img {
   flex: 1;
 }
 
+.start-content {
+  margin-top: 0;
+  padding-top: clamp(120px, 32vw, 190px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 4vw, 32px);
+}
+
+.start-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.start-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 4vw, 28px);
+  width: 100%;
+}
+
+.start-actions__primary {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.start-actions__pokedex {
+  align-self: center;
+}
+
 .title {
   font-size: clamp(28px, 7vw, 48px);
   margin: 10px 0;
@@ -386,34 +421,37 @@ img {
 .pokedex-grid {
   width: 100%;
   height: 100%;
-  position: relative;
+  flex: 1;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pokedex-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.pokedex-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
 .nav-button {
-  position: absolute;
-  width: 140px;
-  height: 140px;
+  width: min(140px, 26vw);
+  height: min(140px, 26vw);
 }
 
-#pokedex-prev {
-  left: 5%;
-  bottom: 5%;
-}
-
-#pokedex-next {
-  right: 5%;
-  bottom: 5%;
-}
-
-#pokedex-to-start {
-  left: 30%;
-  bottom: 5%;
-}
-
-#pokedex-switch {
-  right: 30%;
-  bottom: 5%;
+.nav-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .dex-entries {
@@ -424,7 +462,8 @@ img {
   gap: 12px;
   justify-items: center;
   align-items: center;
-  padding-top: 40px;
+  padding-top: 20px;
+  overflow-y: auto;
 }
 
 .dex-entry {
@@ -493,34 +532,40 @@ img {
 
 @media (max-width: 768px) {
   .top-bar {
-    height: 220px;
-  }
-  .top-bar__window {
-    width: 200px;
-    height: 200px;
-    top: 150px;
-  }
-  .top-bar__pokemon {
-    width: 160px;
-    height: 160px;
+    height: 280px;
+    padding-bottom: 20px;
   }
   .top-bar__plate {
-    height: 150px;
+    left: 0;
+    right: 0;
+    height: 200px;
+    border-radius: 0 0 36px 36px;
   }
   .top-bar__band {
-    top: 120px;
+    top: 170px;
+    left: 0;
+    right: 0;
+    height: 28px;
+  }
+  .top-bar__window {
+    top: 135px;
+    width: 180px;
+    height: 180px;
+    border-width: 8px;
+  }
+  .top-bar__pokemon {
+    width: 150px;
+    height: 150px;
+  }
+  .screen-content {
+    margin-top: 0;
+  }
+  .start-content {
+    padding-top: clamp(110px, 42vw, 160px);
   }
   .nav-button {
-    width: 110px;
-    height: 110px;
-  }
-  #pokedex-prev,
-  #pokedex-next {
-    bottom: 2%;
-  }
-  #pokedex-to-start,
-  #pokedex-switch {
-    bottom: 2%;
+    width: min(120px, 28vw);
+    height: min(120px, 28vw);
   }
 }
 

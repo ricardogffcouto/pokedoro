@@ -384,6 +384,7 @@ function renderTimerScreen(remainingSeconds) {
   if (!game || !game.activeTimer) {
     DOM.timerDisplay.textContent = '00:00';
     DOM.timerFinishButton.classList.remove('visible');
+    DOM.timerFinishButton.classList.remove('hidden');
     DOM.timerContent.classList.remove('timer-paused');
     return;
   }
@@ -403,8 +404,10 @@ function renderTimerScreen(remainingSeconds) {
   DOM.timerContent.classList.toggle('timer-paused', timer.paused);
 
   if (timer.type === 'break') {
-    DOM.timerFinishButton.classList.add('visible');
+    DOM.timerFinishButton.classList.remove('visible');
+    DOM.timerFinishButton.classList.add('hidden');
   } else {
+    DOM.timerFinishButton.classList.remove('hidden');
     DOM.timerFinishButton.classList.toggle('visible', timer.complete);
   }
 }

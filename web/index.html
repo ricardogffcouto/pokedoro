@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pokedoro Web</title>
+    <link rel="preload" href="assets/fonts/Pocket Monk.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <div class="screen" data-screen="new-user">
+        <div class="screen-inner">
+          <div class="top-bar top-bar--start">
+            <div class="top-bar__plate"></div>
+            <div class="top-bar__band"></div>
+            <div class="top-bar__window">
+              <img class="top-bar__pokemon" id="new-user-starting-pokemon" src="assets/img/starting/Pika.png" alt="Starting Pokemon" />
+            </div>
+          </div>
+          <div class="screen-content">
+            <h1 class="title">Welcome to Pokedoro!</h1>
+            <p class="subtitle">Choose your starting Pokémon</p>
+            <button class="circle-button" id="cycle-starting-pokemon" aria-label="Change starting Pokémon">
+              <img src="assets/img/starting/Pika.png" alt="Cycle Pokémon" id="cycle-starting-pokemon-img" />
+            </button>
+            <label class="label" for="user-name-input">Name</label>
+            <div class="name-input-wrapper">
+              <input id="user-name-input" type="text" maxlength="15" autocomplete="name" />
+            </div>
+            <button class="image-button" id="start-game-button">
+              <img src="assets/img/starting/Hat.png" alt="Start Game" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" data-screen="start">
+        <div class="screen-inner">
+          <div class="top-bar top-bar--start">
+            <div class="top-bar__plate"></div>
+            <div class="top-bar__band"></div>
+            <div class="top-bar__window">
+              <img class="top-bar__pokemon" id="start-starting-pokemon" src="assets/img/starting/Pika.png" alt="Starting Pokémon" />
+            </div>
+          </div>
+          <div class="screen-content">
+            <p class="title" id="welcome-message">Hello Trainer!</p>
+            <p class="subtitle">You have completed</p>
+            <p class="stat" id="pokemon-count">0/0 (0%)</p>
+            <p class="subtitle">of your Pokedoro quest!</p>
+            <p class="stat" id="player-level">Level: 1</p>
+            <div class="button-row">
+              <button class="image-button" id="start-work-button">
+                <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Start Pomodoro" />
+              </button>
+              <button class="image-button" id="start-break-button">
+                <img src="assets/img/pomodoro/PokePausa.png" alt="Start Break" />
+              </button>
+              <button class="image-button" id="open-pokedex-from-start">
+                <img src="assets/img/starting/Mini_pokedex.png" alt="Open Pokédex" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" data-screen="timer">
+        <div class="screen-inner">
+          <div class="timer-top">
+            <img src="assets/img/pomodoro/Pokedex_cima.png" alt="Pokédex Top" class="pokedex-top" />
+          </div>
+          <div class="timer-content">
+            <div class="timer-display">
+              <img src="assets/img/pomodoro/Pomodoro_ecra.png" alt="Pomodoro Screen" class="timer-frame" />
+              <div class="timer-text" id="timer-display">25:00</div>
+            </div>
+            <div class="timer-center">
+              <button class="image-button" id="timer-finish-button" aria-label="Finish Pomodoro">
+                <img src="assets/img/pomodoro/Pomodoro_Seta.png" alt="Finish" id="timer-finish-image" />
+              </button>
+              <button class="image-button" id="timer-pause-button" aria-label="Pause Pomodoro">
+                <img src="assets/img/starting/Pika.png" alt="Pause" id="timer-pokemon-image" />
+              </button>
+            </div>
+            <div class="timer-counter">
+              <img src="assets/img/pomodoro/Pomodoro_Contador.png" alt="Counter" class="counter-frame" />
+              <span class="counter-label">x</span>
+              <span class="counter-value" id="pomodoro-run">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" data-screen="new-pokemon">
+        <div class="screen-inner">
+          <div class="new-pokemon-header"></div>
+          <div class="timer-top">
+            <img src="assets/img/pomodoro/Pokedex_cima.png" alt="Pokédex Top" class="pokedex-top" />
+          </div>
+          <div class="new-pokemon-content">
+            <h2 class="title">New Pokémon!</h2>
+            <div class="new-pokemon-card">
+              <img src="assets/img/pokedex/Pokedex_novopoke.png" alt="New Pokémon" class="new-pokemon-frame" />
+              <img src="assets/img/pokemons/001.png" alt="Pokémon" class="new-pokemon-image" id="new-pokemon-image" />
+              <p class="stat" id="new-pokemon-name">#001 Bulbasaur</p>
+              <p class="rarity" id="new-pokemon-rarity">Common</p>
+              <div class="types">
+                <img src="assets/img/poketypes/Grass.png" alt="Type" id="new-pokemon-type1" />
+                <img src="assets/img/poketypes/Poison.png" alt="Type" id="new-pokemon-type2" class="hidden" />
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="image-button" id="new-pokemon-to-start">
+                <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Back to Start" />
+              </button>
+              <button class="image-button" id="new-pokemon-to-pokedex">
+                <img src="assets/img/starting/Mini_pokedex.png" alt="Open Pokédex" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" data-screen="pokedex">
+        <div class="screen-inner">
+          <div class="pokedex-grid" id="pokedex-grid">
+            <button class="image-button nav-button" id="pokedex-prev">
+              <img src="assets/img/pokedex/Seta_esq.png" alt="Previous" />
+            </button>
+            <button class="image-button nav-button" id="pokedex-next">
+              <img src="assets/img/pokedex/Seta_dir.png" alt="Next" />
+            </button>
+            <button class="image-button nav-button" id="pokedex-to-start">
+              <img src="assets/img/pomodoro/Pomodoro_pokebola.png" alt="Back" />
+            </button>
+            <button class="image-button nav-button" id="pokedex-switch">
+              <img src="assets/img/starting/Mini_pokedex_verde.png" alt="Switch View" id="pokedex-switch-image" />
+            </button>
+            <div class="dex-entries" id="dex-entries"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

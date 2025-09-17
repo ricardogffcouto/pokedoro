@@ -1,0 +1,501 @@
+@font-face {
+  font-family: 'PocketMonk';
+  src: url('assets/fonts/Pocket Monk.otf') format('opentype');
+  font-display: swap;
+}
+
+:root {
+  --red: #ff1b1b;
+  --dark: #1a1a1a;
+  --light: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'PocketMonk', sans-serif;
+  background: var(--red);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: var(--red);
+}
+
+.screen {
+  flex: 1;
+  display: none;
+  padding: 10px;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen-inner {
+  position: relative;
+  background: var(--light);
+  border: 10px solid var(--red);
+  border-radius: 20px;
+  min-height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 20px;
+  overflow: hidden;
+}
+
+.top-bar {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.top-bar__plate {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 170px;
+  background: var(--red);
+  border-radius: 0 0 40px 40px;
+}
+
+.top-bar__band {
+  position: absolute;
+  top: 140px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: var(--dark);
+}
+
+.top-bar__window {
+  position: absolute;
+  top: 160px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--light);
+  border: 10px solid var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 10px var(--light);
+}
+
+.top-bar__pokemon {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.screen-content {
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+  margin-top: 40px;
+  flex: 1;
+}
+
+.title {
+  font-size: clamp(28px, 7vw, 48px);
+  margin: 10px 0;
+  color: var(--dark);
+}
+
+.subtitle {
+  font-size: clamp(20px, 4vw, 28px);
+  margin: 6px 0;
+  color: var(--dark);
+}
+
+.stat {
+  font-size: clamp(26px, 6vw, 44px);
+  margin: 8px 0;
+}
+
+.label {
+  font-size: clamp(22px, 5vw, 36px);
+  display: block;
+  margin: 20px 0 10px;
+}
+
+.name-input-wrapper {
+  background: url('assets/img/PokeNome.png') center/contain no-repeat;
+  width: 100%;
+  max-width: 420px;
+  height: 90px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#user-name-input {
+  width: 60%;
+  border: none;
+  background: transparent;
+  font-family: 'PocketMonk', sans-serif;
+  font-size: clamp(28px, 8vw, 50px);
+  color: var(--dark);
+  text-align: center;
+  outline: none;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.image-button,
+.circle-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.image-button img,
+.circle-button img {
+  width: min(150px, 28vw);
+  height: min(150px, 28vw);
+  object-fit: contain;
+}
+
+.circle-button {
+  border-radius: 50%;
+}
+
+.circle-button img {
+  width: min(220px, 40vw);
+  height: min(220px, 40vw);
+}
+
+.timer-top {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.pokedex-top {
+  width: min(700px, 95%);
+  height: auto;
+}
+
+.timer-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -20px;
+}
+
+.timer-display {
+  position: relative;
+  width: min(650px, 90%);
+  margin-bottom: 10px;
+}
+
+.timer-frame {
+  width: 100%;
+}
+
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(60px, 18vw, 120px);
+  color: var(--dark);
+}
+
+.timer-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin: 10px 0 20px;
+}
+
+#timer-finish-button {
+  display: none;
+}
+
+#timer-finish-button.visible {
+  display: block;
+}
+
+#timer-finish-image {
+  width: min(150px, 28vw);
+  height: min(150px, 28vw);
+}
+
+#timer-pokemon-image {
+  width: min(160px, 30vw);
+  height: min(160px, 30vw);
+}
+
+.timer-counter {
+  position: relative;
+  width: min(500px, 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-frame {
+  width: 100%;
+}
+
+.counter-label {
+  position: absolute;
+  left: 55%;
+  bottom: 28%;
+  font-size: clamp(28px, 6vw, 48px);
+}
+
+.counter-value {
+  position: absolute;
+  left: 68%;
+  bottom: 20%;
+  font-size: clamp(48px, 12vw, 90px);
+}
+
+.timer-paused .timer-text {
+  color: #c21807;
+}
+
+.new-pokemon-header {
+  width: 100%;
+  height: 20px;
+  background: var(--red);
+}
+
+.new-pokemon-content {
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.new-pokemon-card {
+  position: relative;
+  margin: 20px auto;
+  width: min(600px, 90%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.new-pokemon-frame {
+  width: 100%;
+}
+
+.new-pokemon-image {
+  position: absolute;
+  top: 24%;
+  width: 45%;
+  transform: translateY(-50%);
+}
+
+.rarity {
+  font-size: clamp(18px, 4vw, 28px);
+  margin: 5px 0;
+}
+
+.types {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.types img {
+  width: min(120px, 20vw);
+  height: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pokedex-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 20px;
+}
+
+.nav-button {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+}
+
+#pokedex-prev {
+  left: 5%;
+  bottom: 5%;
+}
+
+#pokedex-next {
+  right: 5%;
+  bottom: 5%;
+}
+
+#pokedex-to-start {
+  left: 30%;
+  bottom: 5%;
+}
+
+#pokedex-switch {
+  right: 30%;
+  bottom: 5%;
+}
+
+.dex-entries {
+  margin: 0 auto;
+  width: min(900px, 95%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-items: center;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.dex-entry {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 125 / 150;
+  max-width: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dex-entry img {
+  position: absolute;
+}
+
+.dex-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.dex-pokemon {
+  width: 70%;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+
+.dex-count-label {
+  position: absolute;
+  right: 18%;
+  bottom: 32%;
+  font-size: clamp(18px, 4vw, 28px);
+}
+
+.dex-count {
+  position: absolute;
+  right: 8%;
+  bottom: 24%;
+  font-size: clamp(28px, 6vw, 40px);
+}
+
+.dex-name {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  font-size: clamp(12px, 3vw, 20px);
+  text-align: center;
+}
+
+.highlight {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    height: 220px;
+  }
+  .top-bar__window {
+    width: 200px;
+    height: 200px;
+    top: 150px;
+  }
+  .top-bar__pokemon {
+    width: 160px;
+    height: 160px;
+  }
+  .top-bar__plate {
+    height: 150px;
+  }
+  .top-bar__band {
+    top: 120px;
+  }
+  .nav-button {
+    width: 110px;
+    height: 110px;
+  }
+  #pokedex-prev,
+  #pokedex-next {
+    bottom: 2%;
+  }
+  #pokedex-to-start,
+  #pokedex-switch {
+    bottom: 2%;
+  }
+}
+
+@media (max-width: 520px) {
+  .screen-inner {
+    border-radius: 10px;
+  }
+  .button-row {
+    gap: 18px;
+  }
+  .timer-center {
+    gap: 20px;
+  }
+  .dex-entries {
+    gap: 8px;
+  }
+}
+.dex-entry.empty {
+  visibility: hidden;
+}

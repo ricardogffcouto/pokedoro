@@ -1,0 +1,103 @@
+<NumberLabel@Label>:
+    font_name: 'screens/kv/fonts/Pocket Monk.otf'
+    font_size: '12sp'
+
+<xLabel@Label>:
+    font_name: 'screens/kv/fonts/Pocket Monk.otf'
+    font_size: '8sp'
+    color: 0.1, 0.1, 0.1, 1
+
+<TimesLabel@Label>:
+    font_name: 'screens/kv/fonts/Pocket Monk.otf'
+    font_size: '20sp'
+    color: 0.1, 0.1, 0.1, 1
+
+<PokemonDex>:
+    source: 'screens/kv/img/pokedex/' + root.is_owned
+    allow_stretch: False
+    size_hint: None, None
+    size: 125 * 1.5, 150 * 1.5
+    FloatLayout:
+        orientation: 'vertical'
+        size: self.parent.size
+        pos: self.parent.pos
+        Image:
+            size_hint: 1, 1
+            pos_hint: {'center_x': 0.5, 'center_y': 0.6}
+            source: 'screens/kv/img/pokemons/' + root.pokemon_source
+            allow_stretch: True
+        xLabel:
+            pos_hint: {'center_x': 0.76, 'center_y': 0.3}
+            text: root.has_times
+        TimesLabel:
+            pos_hint: {'center_x': 0.87, 'center_y': 0.3}
+            text: root.times
+        NumberLabel:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.1}
+            text: root.name
+
+
+<PokedexScreen>:
+    canvas.before:
+        Color:
+            rgb: (1, 0, 0)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgb: (1, 1, 1)
+        Rectangle:
+            pos: self.x + 10, self.y + 10
+            size: self.width - 20, self.height - 20
+    FloatLayout:
+        id: pokedex
+        Button:
+            pos_hint: {'center_x': 0.15, 'center_y': 0.12}
+            size_hint: None, None
+            size: 200, 200
+            background_color: 0, 0, 0, 0
+            on_release: root.prev_pokedex()
+            Image:
+                source: 'screens/kv/img/pokedex/Seta_esq.png'
+                y: self.parent.y + self.parent.height - 200
+                x: self.parent.x
+                size: 200, 200
+                allow_stretch: True
+        Button:
+            pos_hint: {'center_x': 0.85, 'center_y': 0.12}
+            size_hint: None, None
+            size: 200, 200
+            background_color: 0, 0, 0, 0
+            on_release: root.next_pokedex()
+            Image:
+                source: 'screens/kv/img/pokedex/Seta_dir.png'
+                y: self.parent.y + self.parent.height - 200
+                x: self.parent.x
+                size: 200, 200
+                allow_stretch: True
+        Button:
+            pos_hint: {'center_x': 0.4, 'center_y': 0.12}
+            size_hint: None, None
+            size: 125, 125
+            background_color: 0, 0, 0, 0
+            on_release: root.go_to_start()
+            Image:
+                source: 'screens/kv/img/pomodoro/Pomodoro_pokebola.png'
+                y: self.parent.y + self.parent.height - 125
+                x: self.parent.x
+                size: 125, 125
+                allow_stretch: True
+
+        Button:
+            pos_hint: {'center_x': 0.6, 'center_y': 0.12}
+            size_hint: None, None
+            size: 100, 100
+            background_color: 0, 0, 0, 0
+            on_release: root.switch_view()
+        Image:
+            id: switch_view
+            pos_hint: {'center_x': 0.6, 'center_y': 0.12}
+            source: 'screens/kv/img/starting/Mini_pokedex_verde.png'
+            size_hint: None, None
+            size: 100, 100
+            allow_stretch: True

@@ -1,0 +1,69 @@
+<NewPokemonScreen>:
+    FloatLayout:
+        Rect:
+            pos_hint: {'center_x': 0.5, 'center_y': 1}
+            size_hint_y: 0.05
+        TopBarPokedex:
+            size_hint_y: 0.3
+        PokeLabel:
+            text: 'New Pokemon!'
+            font_size: '45sp'
+            pos_hint: {'center_x': 0.7, 'center_y': 0.85}
+        Image:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            source: 'screens/kv/img/pokedex/Pokedex_novopoke.png'
+            allow_stretch: False
+            keep_ratio: True
+            size_hint_y: 0.55
+            size_hint_x: 0.8
+        Image:
+            id: pokemon_img
+            pos_hint: {'center_x': 0.5, 'center_y': 0.58}
+            allow_stretch: True
+            keep_ratio: True
+            size_hint_y: 0.25
+        Label:
+            id: pokemon_name
+            color: 0.1, 0.1, 0.1, 1
+            pos_hint: {'center_x': 0.5, 'center_y': 0.42}
+        Label:
+            id: pokemon_rarity
+            font_size: '16sp'
+            color: 0.1, 0.1, 0.1, 1
+            pos_hint: {'center_x': 0.4, 'center_y': 0.37}
+        Image:
+            id: pokemon_type2
+            allow_stretch: False
+            keep_ratio: True
+            size_hint_y: 0.05
+            pos_hint: {'center_x': 0.65, 'center_y': 0.37}
+        Image:
+            id: pokemon_type1
+            allow_stretch: False
+            keep_ratio: True
+            size_hint_y: 0.05
+            pos_hint: {'center_x': 0.6, 'center_y': 0.37}
+        Button:
+            pos_hint: {'center_x': 0.25, 'center_y': 0.15}
+            size_hint: None, None
+            size: 120, 120
+            background_color: 0, 0, 0, 0
+            on_release: root.go_to_start()
+        Image:
+            source: 'screens/kv/img/pomodoro/Pomodoro_pokebola.png'
+            pos_hint: {'center_x': 0.25, 'center_y': 0.15}
+            size_hint: None, None
+            size: 120, 120
+            allow_stretch: True
+        Button:
+            pos_hint: {'center_x': 0.75, 'center_y': 0.15}
+            size_hint: None, None
+            size: 100, 100
+            background_color: 0, 0, 0, 0
+            on_release: root.open_pokedex()
+        Image:
+            source: 'screens/kv/img/starting/Mini_pokedex.png'
+            pos_hint: {'center_x': 0.75, 'center_y': 0.15}
+            size_hint: None, None
+            size: 100, 100
+            allow_stretch: True

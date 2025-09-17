@@ -1,0 +1,77 @@
+<Label>:
+    font_name: 'screens/kv/fonts/Pocket Monk.otf'
+    font_size: '30sp'
+
+<Screen>:
+    canvas.before:
+        Color:
+            rgb: (1, 0, 0)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgb: (1, 1, 1)
+        Rectangle:
+            pos: self.x + 10, self.y + 10
+            size: self.width - 20, self.height - 20
+
+<PokeLabel@Label>:
+    font_size: '60sp'
+    color: 0.1, 0.1, 0.1, 1
+
+<Rect@Label>:
+    bcolor: 1, 0, 0, 1
+    canvas.before:
+        Color:
+            rgba: self.bcolor
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<Circ@Label>:
+    bcolor: 1, 0, 0, 1
+    canvas.before:
+        Color:
+            rgba: self.bcolor
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<TopBarPokedex@Image>:
+    pos_hint: {'center_x': 0.5, 'center_y': 0.9}
+    source: 'screens/kv/img/pomodoro/Pokedex_cima.png'
+    allow_stretch: False
+    keep_ratio: True
+    size_hint_x: 1
+
+<TopBarStart@FloatLayout>:
+    Rect:
+        pos_hint: {'center_x': 0.5, 'top': 1}
+        size_hint_x: None
+        size_hint_y: 0.3
+        width: self.parent.width - 20
+        bcolor: 1, 0, 0, 1
+    Rect:
+        pos_hint: {'center_x': 0.5, 'center_y': 0.68}
+        size_hint_x: None
+        size_hint_y: 0.05
+        width: self.parent.width
+        bcolor: 0.1, 0.1, 0.1, 1
+    Rect:
+        pos_hint: {'center_x': 0.5, 'top': 0.6}
+        size_hint_x: None
+        size_hint_y: 0.5
+        width: self.parent.width - 20
+        bcolor: 1, 1, 1, 1
+    Circ:
+        pos_hint: {'center_x': 0.5, 'center_y': 0.68}
+        size_hint: None, None
+        size: 250, 250
+        bcolor: 0.1, 0.1, 0.1, 1
+    Image:
+        id: starting_pokemon
+        source: 'screens/kv/img/starting/Pika.png'
+        pos_hint: {'center_x': 0.5, 'center_y': 0.68}
+        size_hint: None, None
+        size: 200, 200
+        allow_stretch: True

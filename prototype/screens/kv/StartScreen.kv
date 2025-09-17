@@ -1,0 +1,60 @@
+<StartScreen>:
+    FloatLayout:
+        TopBarStart:
+            id: topbarpokemon
+        Label:
+            id: welcome_message
+            pos_hint: {'center_x': 0.5, 'center_y': 0.9}
+            color: 1, 1, 1, 1
+        Label:
+            text: 'You have completed'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.45}
+            color: 0.1, 0.1, 0.1, 1
+        Label:
+            id: pokemons
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+            color: 0.1, 0.1, 0.1, 1
+        Label:
+            text: 'of your Pokedoro quest!'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.35}
+            color: 0.1, 0.1, 0.1, 1
+        Label:
+            id: level
+            pos_hint: {'center_x': 0.5, 'center_y': 0.3}
+            color: 0.1, 0.1, 0.1, 1
+        Button:
+            pos_hint: {'center_x': 0.2, 'center_y': 0.15}
+            size_hint: None, None
+            size: 120, 120
+            background_color: 0, 0, 0, 0
+            on_release: root.new_pomodoro()
+        Image:
+            source: 'screens/kv/img/pomodoro/Pomodoro_pokebola.png'
+            pos_hint: {'center_x': 0.2, 'center_y': 0.15}
+            size_hint: None, None
+            size: 120, 120
+            allow_stretch: True
+        Button:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.15}
+            size_hint: None, None
+            size: 120, 120
+            background_color: 0, 0, 0, 0
+            on_release: root.new_pause()
+        Image:
+            source: 'screens/kv/img/pomodoro/PokePausa.png'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.15}
+            size_hint: None, None
+            size: 120, 120
+            allow_stretch: True
+        Button:
+            pos_hint: {'center_x': 0.8, 'center_y': 0.15}
+            size_hint: None, None
+            size: 100, 100
+            background_color: 0, 0, 0, 0
+            on_release: root.open_pokedex()
+        Image:
+            source: 'screens/kv/img/starting/Mini_pokedex.png'
+            pos_hint: {'center_x': 0.8, 'center_y': 0.15}
+            size_hint: None, None
+            size: 100, 100
+            allow_stretch: True

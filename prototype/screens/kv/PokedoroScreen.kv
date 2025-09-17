@@ -1,0 +1,77 @@
+<TimeLabel@Label>:
+    font_size: '100sp'
+    color: 0.1, 0.1, 0.1, 1
+
+<PokedoroScreen>:
+    canvas:
+        Color:
+            rgb: (1, 0, 0)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    FloatLayout:
+        TopBarPokedex:
+            size_hint_y: 0.3
+        Image:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.65}
+            source: 'screens/kv/img/pomodoro/Pomodoro_ecra.png'
+            allow_stretch: False
+            keep_ratio: True
+            size_hint_y: 0.25
+            size_hint_x: 0.85
+        TimeLabel:
+            id: pomodoro
+            pos_hint: {'center_x': 0.5, 'center_y': 0.65}
+        Circ:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+            size_hint: None, None
+            size: 157, 157
+            bcolor: 0, 0, 0, 1
+        Circ:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+            size_hint: None, None
+            size: 150, 150
+            bcolor: 1, 1, 1, 1
+        Button:
+            pos_hint: {'center_x': 0.18, 'center_y': 0.4}
+            size_hint: None, None
+            size: 125, 125
+            background_color: 0, 0, 0, 0
+            on_release: root.finished_pomodoro_button()
+        Image:
+            source: 'screens/kv/img/pomodoro/Pomodoro_Seta.png'
+            id: finished_pomodoro_button
+            pos_hint: {'center_x': 0.18, 'center_y': 0.4}
+            size_hint: None, None
+            size: 0, 0
+            allow_stretch: True
+        Button:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+            size_hint: None, None
+            size: 125, 125
+            background_color: 0, 0, 0, 0
+            on_release: root.pause_pomodoro()
+        Image:
+            id: starting_pokemon
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+            source: 'screens/kv/img/starting/Pika.png'
+            size_hint: None, None
+            size: 125, 125
+            allow_stretch: True
+        Image:
+            pos_hint: {'center_x': 0.5, 'center_y': 0.1}
+            source: 'screens/kv/img/pomodoro/Pomodoro_Contador.png'
+            allow_stretch: False
+            keep_ratio: True
+            size_hint_y: 0.25
+            size_hint_x: 0.7
+        Label:
+            pos_hint: {'center_x': 0.54, 'center_y': 0.08}
+            text: 'x'
+            font_size: '35sp'
+            color: 0.1, 0.1, 0.1, 1
+        Label:
+            pos_hint: {'center_x': 0.64, 'center_y': 0.08}
+            id: pomodoro_sequence
+            font_size: '70sp'
+            color: 0.1, 0.1, 0.1, 1

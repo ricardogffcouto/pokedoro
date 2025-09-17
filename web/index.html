@@ -21,8 +21,9 @@
           <div class="screen-content">
             <h1 class="title">Welcome to Pokedoro!</h1>
             <p class="subtitle">Choose your starting Pokémon</p>
-            <button class="circle-button" id="cycle-starting-pokemon" aria-label="Change starting Pokémon">
-              <img src="assets/img/starting/Pika.png" alt="Cycle Pokémon" id="cycle-starting-pokemon-img" />
+            <button class="circle-button cycle-button" id="cycle-starting-pokemon" aria-label="Change starting Pokémon">
+              <span class="cycle-button__label" id="cycle-starting-pokemon-label">Pikachu</span>
+              <span class="cycle-button__hint">Change Pokémon</span>
             </button>
             <label class="label" for="user-name-input">Name</label>
             <div class="name-input-wrapper">
@@ -78,6 +79,9 @@
             <div class="timer-center">
               <button class="image-button" id="timer-finish-button" aria-label="Finish Pomodoro">
                 <img src="assets/img/pomodoro/Pomodoro_Seta.png" alt="Finish" id="timer-finish-image" />
+              </button>
+              <button class="image-button text-button" id="timer-stop-button" aria-label="Stop Pomodoro">
+                <span>Stop</span>
               </button>
               <button class="image-button" id="timer-pause-button" aria-label="Pause Pomodoro">
                 <img src="assets/img/starting/Pika.png" alt="Pause" id="timer-pokemon-image" />

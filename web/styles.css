@@ -61,10 +61,11 @@ img {
 .top-bar {
   position: relative;
   width: 100%;
-  height: 260px;
+  height: 360px;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding-bottom: 40px;
 }
 
 .top-bar__plate {
@@ -72,14 +73,14 @@ img {
   top: 0;
   left: 10px;
   right: 10px;
-  height: 170px;
+  height: 220px;
   background: var(--red);
   border-radius: 0 0 40px 40px;
 }
 
 .top-bar__band {
   position: absolute;
-  top: 140px;
+  top: 190px;
   left: 0;
   right: 0;
   height: 30px;
@@ -88,9 +89,9 @@ img {
 
 .top-bar__window {
   position: absolute;
-  top: 160px;
-  width: 240px;
-  height: 240px;
+  top: 120px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   background: var(--light);
   border: 10px solid var(--dark);
@@ -101,8 +102,8 @@ img {
 }
 
 .top-bar__pokemon {
-  width: 200px;
-  height: 200px;
+  width: 180px;
+  height: 180px;
   object-fit: contain;
 }
 
@@ -110,7 +111,7 @@ img {
   width: 100%;
   padding: 0 20px;
   text-align: center;
-  margin-top: 40px;
+  margin-top: 10px;
   flex: 1;
 }
 
@@ -187,9 +188,29 @@ img {
   border-radius: 50%;
 }
 
-.circle-button img {
+.cycle-button {
   width: min(220px, 40vw);
   height: min(220px, 40vw);
+  border-radius: 50%;
+  border: 8px solid var(--dark);
+  background: var(--light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.cycle-button__label {
+  font-size: clamp(20px, 5vw, 34px);
+}
+
+.cycle-button__hint {
+  font-size: clamp(14px, 3vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dark);
 }
 
 .timer-top {
@@ -236,8 +257,9 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 40px;
+  gap: 32px;
   margin: 10px 0 20px;
+  flex-wrap: wrap;
 }
 
 #timer-finish-button {
@@ -256,6 +278,26 @@ img {
 #timer-pokemon-image {
   width: min(160px, 30vw);
   height: min(160px, 30vw);
+}
+
+.text-button {
+  width: min(150px, 28vw);
+  height: min(150px, 28vw);
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 5vw, 28px);
+  font-family: 'PocketMonk', sans-serif;
+  border: 6px solid var(--dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.text-button span {
+  pointer-events: none;
 }
 
 .timer-counter {

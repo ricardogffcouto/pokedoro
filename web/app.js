@@ -1,9 +1,9 @@
 const SCREENS = ['new-user', 'start', 'timer', 'new-pokemon', 'pokedex'];
 const STARTERS = [
-  { idx: 1, image: 'Bulba.png' },
-  { idx: 4, image: 'Char.png' },
-  { idx: 7, image: 'Squirtle.png' },
-  { idx: 25, image: 'Pika.png' }
+  { idx: 1, image: 'Bulba.png', name: 'Bulbasaur' },
+  { idx: 4, image: 'Char.png', name: 'Charmander' },
+  { idx: 7, image: 'Squirtle.png', name: 'Squirtle' },
+  { idx: 25, image: 'Pika.png', name: 'Pikachu' }
 ];
 
 const DOM = {};
@@ -20,7 +20,7 @@ function cacheDom() {
   DOM.app = document.getElementById('app');
   DOM.startingPokemonNewUser = document.getElementById('new-user-starting-pokemon');
   DOM.cyclePokemonButton = document.getElementById('cycle-starting-pokemon');
-  DOM.cyclePokemonImg = document.getElementById('cycle-starting-pokemon-img');
+  DOM.cyclePokemonLabel = document.getElementById('cycle-starting-pokemon-label');
   DOM.userNameInput = document.getElementById('user-name-input');
   DOM.startGameButton = document.getElementById('start-game-button');
   DOM.startStartingPokemon = document.getElementById('start-starting-pokemon');
@@ -36,6 +36,7 @@ function cacheDom() {
   DOM.timerFinishImage = document.getElementById('timer-finish-image');
   DOM.timerPokemonButton = document.getElementById('timer-pause-button');
   DOM.timerPokemonImage = document.getElementById('timer-pokemon-image');
+  DOM.timerStopButton = document.getElementById('timer-stop-button');
   DOM.pomodoroRun = document.getElementById('pomodoro-run');
   DOM.timerContent = DOM['timer'].querySelector('.timer-content');
   DOM.newPokemonImage = document.getElementById('new-pokemon-image');
@@ -112,7 +113,6 @@ function saveGame() {
     pomodoroRun: game.pomodoroRun,
     lastWorkStart: game.lastWorkStart,
     lastPokemonWonId: game.lastPokemonWonId,
-    activeTimer: game.activeTimer,
   };
   localStorage.setItem('pokedoroGame', JSON.stringify(snapshot));
 }
@@ -133,7 +133,7 @@ function loadGame() {
       pomodoroRun: data.pomodoroRun || 0,
       lastWorkStart: data.lastWorkStart || null,
       lastPokemonWonId: data.lastPokemonWonId || data.startingPokemon || STARTERS[0].idx,
-      activeTimer: rebuildTimer(data.activeTimer),
+      activeTimer: null,
       lastWon: null,
     };
   } catch (error) {
@@ -141,24 +141,13 @@ function loadGame() {
   }
 }
 
-function rebuildTimer(timer) {
-  if (!timer) return null;
-  return {
-    type: timer.type === 'break' ? 'break' : 'work',
-    duration: typeof timer.duration === 'number' ? timer.duration : timer.type === 'break' ? 5 * 60 : 25 * 60,
-    startTime: timer.startTime || Date.now(),
-    paused: Boolean(timer.paused),
-    pausedAt: timer.pausedAt || null,
-    totalPaused: timer.totalPaused || 0,
-    complete: Boolean(timer.complete),
-  };
-}
-
 function updateStarterDisplay() {
   const starter = STARTERS[starterIndex];
   const imagePath = `assets/img/starting/${starter.image}`;
-  DOM.cyclePokemonImg.src = imagePath;
   DOM.startingPokemonNewUser.src = imagePath;
+  if (DOM.cyclePokemonLabel) {
+    DOM.cyclePokemonLabel.textContent = starter.name;
+  }
 }
 
 function starterImageFor(idx) {
@@ -215,6 +204,10 @@ function bindEvents() {
     if (!game || !game.activeTimer) return;
     toggleTimerPause();
   });
+
+  if (DOM.timerStopButton) {
+    DOM.timerStopButton.addEventListener('click', stopActivePomodoro);
+  }
 
   DOM.timerFinishButton.addEventListener('click', () => {
     if (!game || !game.activeTimer) return;
@@ -414,6 +407,26 @@ function renderTimerScreen(remainingSeconds) {
   } else {
     DOM.timerFinishButton.classList.toggle('visible', timer.complete);
   }
+}
+
+function stopActivePomodoro() {
+  if (!game) {
+    showScreen('start');
+    return;
+  }
+
+  if (game.activeTimer) {
+    if (game.activeTimer.type === 'work') {
+      game.lastWorkStart = null;
+      game.pomodoroRun = 0;
+    }
+    game.activeTimer = null;
+    stopTimerInterval();
+    saveGame();
+  }
+
+  renderTimerScreen();
+  showScreen('start');
 }
 
 function formatTime(seconds) {
